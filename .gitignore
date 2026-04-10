@@ -1,0 +1,12 @@
+node_modules/
+dist/
+release/
+output/*.png
+output/*.jpg
+output/*.webp
+.env
+*.log
+.DS_Store
+.claude/
+*.dmg
+*.blockmap

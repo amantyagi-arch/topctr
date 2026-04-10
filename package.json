@@ -1,0 +1,61 @@
+{
+  "name": "topctr",
+  "version": "1.0.0",
+  "description": "AI-powered YouTube thumbnail generator",
+  "main": "main/main.js",
+  "type": "commonjs",
+  "scripts": {
+    "dev": "concurrently -k -n \"VITE,ELECTRON\" -c \"cyan,yellow\" \"vite\" \"wait-on tcp:5173 && cross-env NODE_ENV=development electron .\"",
+    "dev:preview": "vite",
+    "build": "vite build",
+    "dist": "vite build && electron-builder --mac dmg",
+    "postinstall": "electron-rebuild -f -w sharp --module-dir node_modules/sharp || true"
+  },
+  "build": {
+    "appId": "com.topctr.app",
+    "productName": "Topctr",
+    "copyright": "Copyright © 2025 Topctr",
+    "directories": { "output": "release" },
+    "files": [
+      "dist/**/*",
+      "main/**/*",
+      "output/.gitkeep"
+    ],
+    "mac": {
+      "target": [{ "target": "dmg", "arch": ["arm64", "x64"] }],
+      "category": "public.app-category.graphics-design",
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false
+    },
+    "dmg": {
+      "title": "Topctr",
+      "background": null,
+      "window": { "width": 540, "height": 380 }
+    },
+    "extraResources": [{ "from": "output", "to": "output" }]
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.26.0",
+    "@google/generative-ai": "^0.15.0",
+    "dotenv": "^16.4.5",
+    "fabric": "^5.3.0",
+    "openai": "^4.52.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "sharp": "^0.33.3",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.2.1",
+    "autoprefixer": "^10.4.19",
+    "concurrently": "^8.2.2",
+    "cross-env": "^7.0.3",
+    "electron": "^29.4.0",
+    "electron-builder": "^24.13.3",
+    "electron-rebuild": "^3.2.9",
+    "postcss": "^8.4.38",
+    "tailwindcss": "^3.4.3",
+    "vite": "^5.2.10",
+    "wait-on": "^7.2.0"
+  }
+}

@@ -40,7 +40,14 @@ export default function App() {
   const addCustomFont = useCallback(async (fontData) => {
     try {
       const { name, dataUrl } = fontData
-      const fontFace = new FontFace(name, `url(${dataUrl})`)
+      // Convert base64 data URL to ArrayBuffer directly (no network fetch)
+      const base64 = dataUrl.split(',')[1]
+      const binaryStr = atob(base64)
+      const bytes = new Uint8Array(binaryStr.length)
+      for (let i = 0; i < binaryStr.length; i++) {
+        bytes[i] = binaryStr.charCodeAt(i)
+      }
+      const fontFace = new FontFace(name, bytes.buffer)
       await fontFace.load()
       document.fonts.add(fontFace)
       setCustomFonts(prev => {
